@@ -26,7 +26,7 @@ __INTERNET__
 
 ## Voor ontwikkelaars
 
-Er zijn geen dependencies. `calc.js` bevat het rekenwerk, `app.js` de interface, `text.js` de teksten en `example.js` het verzonnen voorbeeld. De bestanden die met `kit` beginnen zijn in al mijn tools hetzelfde.
+Er zijn geen dependencies. `calc.js` bevat het rekenwerk, `app.js` de interface, `text.js` de teksten en `example.js` het verzonnen voorbeeld. `style.css` bepaalt het uiterlijk. De bestanden die met `kit` beginnen zijn in elke tool uit [tool-starter](https://github.com/svgbml/tool-starter) hetzelfde.
 
 ```
 node --test       # tests

@@ -1,4 +1,5 @@
-/* Shared look: petrol frame, plain work surface; mint = fine, amber = check this. Light, dark or same as the device. */
+/* EXAMPLE: a starting point, not a house style. Give the tool its own design.
+   Petrol frame, plain work surface; mint = fine, amber = check this. Light, dark or same as the device. */
 :root { color-scheme:light dark;
   --petrol:light-dark(#103840,#0b262c); --petrol-2:#1b4d57; --mint:#8fd6c4; --amber:#f2a93b;
   --amber-ink:light-dark(#8a4b00,#f6bd66); --amber-wash:light-dark(#fdeccb,#3b2b10);

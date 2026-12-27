@@ -26,7 +26,13 @@ Zet in de README van de tool in één zin waarom deze taal is gekozen.
 - Een README met wat de tool doet, wat hij niet doet en waarop hij is getest
 - Alleen verbinding met internet als dat nodig is, en de README zegt waarmee
 
-De updater van het sjabloon leest `latest.json` (met `version` en `sha256`) op de branch `program`. Een tool in een andere taal kan dezelfde opzet gebruiken, of het updatesysteem dat bij die taal hoort. Het uiterlijk is vrij.
+De updater van het sjabloon leest `latest.json` (met `version` en `sha256`) op de branch `program`. Een tool in een andere taal kan dezelfde opzet gebruiken, of het updatesysteem dat bij die taal hoort.
+
+## De interface is vrij
+
+Elke tool krijgt een eigen ontwerp dat past bij wat je ermee doet: indeling, kleuren, lettertypen en bediening. De zijbalk en de kleuren van het sjabloon zijn een beginpunt en geen huisstijl. Vervang `style.css` en de indeling van `index.html` gerust helemaal.
+
+`kit.js` zoekt wel een paar onderdelen op de pagina, zoals de taalknop, de uitleg en de updatemelding. Waar die staan en hoe ze eruitzien, maakt niet uit. `test.js` meldt het als er een ontbreekt.
 
 ## Een browsertool beginnen met het sjabloon
 
@@ -41,13 +47,13 @@ De nieuwe tool werkt meteen, met een voorbeeld dat kolommen van een tabel samenv
 | Bestand | Inhoud |
 | --- | --- |
 | `calc.js` | het rekenwerk, zonder scherm |
-| `app.js`, `index.html` | het scherm |
+| `app.js`, `index.html`, `style.css` | het scherm, met een eigen ontwerp |
 | `text.js` | de teksten in het Nederlands en Engels |
 | `example.js` | verzonnen gegevens voor de voorbeeldknop |
 | `test.js` | bovenste deel: tests van de tool; onderste deel laten staan |
 | `README.md` | de uitleg |
 
-`kit.js`, `kit-text.js`, `kit.css`, `build.js` en `look.js` zijn in elke tool uit het sjabloon hetzelfde. Verander die hier en kopieer ze.
+`kit.js`, `kit-text.js`, `build.js` en `look.js` zijn in elke tool uit het sjabloon hetzelfde. Verander die hier en kopieer ze.
 
 ```
 node --test       # tests, ook of beide talen compleet zijn
