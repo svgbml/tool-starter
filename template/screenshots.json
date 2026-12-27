@@ -1,0 +1,8 @@
+{
+  "build": "node build.js",
+  "page": "dist/__FILE__",
+  "dark": true,
+  "shots": [
+    { "name": "overview", "alt": "Het voorbeeld in __NL__", "steps": [{ "click": "#example" }] }
+  ]
+}

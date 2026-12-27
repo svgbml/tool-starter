@@ -52,6 +52,7 @@ De nieuwe tool werkt meteen, met een voorbeeld dat kolommen van een tabel samenv
 | `example.js` | verzonnen gegevens voor de voorbeeldknop |
 | `test.js` | bovenste deel: tests van de tool; onderste deel laten staan |
 | `README.md` | de uitleg |
+| `screenshots.json` | welke [schermafbeeldingen](https://github.com/svgbml/readme-screenshots) GitHub na elke wijziging in de README zet |
 
 `kit.js`, `kit-text.js`, `build.js` en `look.js` zijn in elke tool uit het sjabloon hetzelfde. Verander die hier en kopieer ze.
 
