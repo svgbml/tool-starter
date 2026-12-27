@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- CSP -->
+<title>__NL__</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* Styles of this tool only. The shared look is in kit.css. */
+</style>
+</head>
+<body>
+<aside id="side">
+  <h1 data-t="app"></h1>
+  <label class="file"><span data-t="choose"></span><input type="file" id="files" accept=".csv,.tsv,.txt"></label>
+  <p id="status" role="status"></p>
+  <div class="end">
+    <label class="pick"><span data-t="theme"></span><select id="theme"></select></label>
+    <div class="row">
+      <button type="button" id="clear" data-t="clear"></button>
+      <button type="button" id="help" data-t="help"></button>
+      <button type="button" id="lang"></button>
+    </div>
+  </div>
+</aside>
+<main>
+  <div id="update" role="status" hidden>
+    <p id="updateText"></p>
+    <button type="button" id="updateInstall" class="act" data-t="updateInstall"></button>
+    <button type="button" id="updateLater" data-t="updateLater"></button>
+  </div>
+  <section id="start">
+    <h2 data-t="startTitle"></h2>
+    <p data-t="startText"></p>
+    <div class="row"><button type="button" id="example" class="act" data-t="example"></button><span class="dim" data-t="privacy"></span></div>
+  </section>
+  <section id="work" class="pane" hidden>
+    <div class="head">
+      <h2 id="verdict"></h2>
+      <button type="button" id="save" class="act" data-t="save"></button>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th data-t="column"></th><th class="n" data-t="filled"></th><th class="n" data-t="missing"></th><th class="n" data-t="min"></th><th class="n" data-t="mean"></th><th class="n" data-t="max"></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+</main>
+<div id="hint" hidden data-t="release"></div>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle" data-t="help"></h2>
+  <h3 data-t="limitsTitle"></h3><ul id="limits"></ul>
+  <h3 data-t="networkTitle"></h3><p id="network"></p>
+  <div id="updates">
+    <h3 data-t="updateTitle"></h3>
+    <label class="check"><input type="checkbox" id="updateAuto"><span data-t="updateAuto"></span></label>
+    <div class="row"><button type="button" id="updateCheck" data-t="updateCheck"></button><a id="updatePage" target="_blank" rel="noreferrer" data-t="updatePage"></a></div>
+    <p id="updateState" role="status"></p>
+  </div>
+  <form method="dialog"><button class="act" data-t="close"></button></form>
+</dialog>
+<script src="tool.js"></script>
+<script src="kit-text.js"></script>
+<script src="kit.js"></script>
+<script src="calc.js"></script>
+<script src="example.js"></script>
+<script src="text.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
