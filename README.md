@@ -1,10 +1,34 @@
 # Tool starter
 
-Startpakket voor kleine tools die als één bestand in de browser werken, zoals [Sanger Rebasecaller](https://github.com/svgbml/sanger-rebasecaller).
+Afspraken voor kleine tools, met een kant-en-klaar sjabloon voor tools die als één bestand in de browser werken, zoals [Sanger Rebasecaller](https://github.com/svgbml/sanger-rebasecaller).
 
-*English: starter kit for small tools that run in the browser as a single file. Every tool gets Dutch and English, a light and dark theme, an in-app updater and tests.*
+*English: guidelines for small tools in any language, plus an optional template for tools that run in the browser as a single file.*
 
-## Een nieuwe tool beginnen
+## Kies eerst de taal
+
+Elke tool kiest zelf de programmeertaal en vorm die bij het werk past. Het sjabloon is een van de mogelijkheden:
+
+| De tool | Past vaak bij |
+| --- | --- |
+| opent een bestand en laat iets zien, zonder installatie | het browsersjabloon hieronder |
+| rekent veel, of heeft een bestaande bibliotheek nodig | Python, R of Rust |
+| draait op de achtergrond of werkt met mappen | een script of desktopprogramma |
+| hoort op de telefoon | een Android-app |
+| breidt een bestaand project uit | de taal van dat project |
+
+Zet in de README van de tool in één zin waarom deze taal is gekozen.
+
+## Wat elke tool heeft, in welke taal ook
+
+- Nederlands en Engels
+- Een updater in de tool zelf, die uit kan en geen gegevens over bestanden meestuurt
+- Een verzonnen voorbeeld en tests; nooit echte gegevens in de repository
+- Een README met wat de tool doet, wat hij niet doet en waarop hij is getest
+- Alleen verbinding met internet als dat nodig is, en de README zegt waarmee
+
+De updater van het sjabloon leest `latest.json` (met `version` en `sha256`) op de branch `program`. Een tool in een andere taal kan dezelfde opzet gebruiken, of het updatesysteem dat bij die taal hoort. Het uiterlijk is vrij.
+
+## Een browsertool beginnen met het sjabloon
 
 ```
 node new.js ../rain-window "Regenvenster" "Rain window" --connect https://api.open-meteo.com/
@@ -23,14 +47,14 @@ De nieuwe tool werkt meteen, met een voorbeeld dat kolommen van een tabel samenv
 | `test.js` | bovenste deel: tests van de tool; onderste deel laten staan |
 | `README.md` | de uitleg |
 
-`kit.js`, `kit-text.js`, `kit.css`, `build.js` en `look.js` zijn in elke tool hetzelfde. Verander die hier en kopieer ze.
+`kit.js`, `kit-text.js`, `kit.css`, `build.js` en `look.js` zijn in elke tool uit het sjabloon hetzelfde. Verander die hier en kopieer ze.
 
 ```
 node --test       # tests, ook of beide talen compleet zijn
 node look.js      # opent de tool in een browser en maakt schermafbeeldingen (heeft Playwright nodig)
 ```
 
-## Updates in de tool
+## Updates in een browsertool
 
 - De tool zoekt hoogstens één keer per dag naar een nieuwe versie en downloadt die. *Bijwerken* vervangt in Chrome en Edge het eigen bestand. Andere browsers slaan het nieuwe bestand op als download.
 - Zoeken kan alleen als er geen bestand open is. Zo hebben ook tools voor vertrouwelijke bestanden een updater. Komen er op een andere manier privégegevens binnen, zoals typen of plakken, roep dan zelf `seal()` aan.
