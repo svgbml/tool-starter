@@ -63,14 +63,14 @@ node look.js      # opent de tool in een browser en maakt schermafbeeldingen (he
 
 ## Feedback en voortgang
 
-- Onder *Uitleg* staat vanzelf *Feedback geven op GitHub*. Dat opent een [vooraf ingevuld bericht](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue#creating-an-issue-from-a-url-query) met de naam en versie van de tool, de browser en de taal. Bestanden, bestandsnamen en resultaten gaan er nooit in. De gebruiker leest het na en verstuurt het zelf.
+- Onder *Uitleg* staat vanzelf *Feedback geven op GitHub*. Dat opent een [vooraf ingevuld bericht](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue#creating-an-issue-from-a-url-query) met de naam en versie van de tool, de browser en de taal. Bestanden, bestandsnamen en resultaten gaan er nooit in. De gebruiker leest het na en verstuurt het zelf. Voor een pagina die niet uit het sjabloon komt, is er `feedback.js` in de hoofdmap: hetzelfde bericht, zonder de rest van de kit.
 - Een oefentool roept `showProgress(element, onderdelen)` aan als hij zijn resultaten tekent. Dan komt er een link naar de [voortgangspagina](https://svgbml.github.io/#voortgang) onder. Zet daarna `"progress": true` bij de tool in `tools.json` van het portaal.
 
 ## Updates in een browsertool
 
 - De tool zoekt hoogstens één keer per dag naar een nieuwe versie en downloadt die. *Bijwerken* vervangt in Chrome en Edge het eigen bestand. Andere browsers slaan het nieuwe bestand op als download.
 - Zoeken kan alleen als er geen bestand open is. Zo hebben ook tools voor vertrouwelijke bestanden een updater. Komen er op een andere manier privégegevens binnen, zoals typen of plakken, roep dan zelf `seal()` aan.
-- Een versie uitbrengen: verhoog `version` in `tool.js` en start bij *Actions* de workflow *Release*. De repository moet openbaar zijn.
+- Een versie uitbrengen: verhoog `version` in `tool.js`, zet in `release-notes.md` wat er nieuw is en start bij *Actions* de workflow *Release*. Licentieteksten van lettertypen en bibliotheken (bestanden met `LICENSE` in de naam) komen vanzelf mee in het gebouwde bestand. De repository moet openbaar zijn.
 - De controle van de download herkent een kapot bestand. Hij beschermt niet als iemand toegang heeft tot het GitHub-account.
 
 ## Dit pakket testen
