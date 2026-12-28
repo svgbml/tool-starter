@@ -13,10 +13,17 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - run: node --test
+      - id: version
+        run: echo "tag=v$(node -p "require('./tool.js').version")" >> "$GITHUB_OUTPUT"
+      # Notes from the commits; a line "Nieuws: ..." in a commit message decides the text.
+      - uses: svgbml/release-notes-writer@v1
+        id: notes
+        with:
+          version: ${{ steps.version.outputs.tag }}
       - run: |
           VERSION=$(node -p "require('./tool.js').version")
           node build.js
-          gh release create "v$VERSION" dist/*.html --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
+          gh release create "v$VERSION" dist/*.html --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$NOTES"
           cp dist/*.html "v$VERSION.html"
           echo "{\"version\":\"$VERSION\",\"sha256\":\"$(sha256sum "v$VERSION.html" | cut -d' ' -f1)\"}" > latest.json
           git config user.name 'github-actions[bot]'
@@ -28,3 +35,4 @@ jobs:
           git push -f origin program
         env:
           GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ steps.notes.outputs.file }}
