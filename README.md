@@ -65,7 +65,7 @@ node look.js      # opent de tool in een browser en maakt schermafbeeldingen (he
 
 - De tool zoekt hoogstens één keer per dag naar een nieuwe versie en downloadt die. *Bijwerken* vervangt in Chrome en Edge het eigen bestand. Andere browsers slaan het nieuwe bestand op als download.
 - Zoeken kan alleen als er geen bestand open is. Zo hebben ook tools voor vertrouwelijke bestanden een updater. Komen er op een andere manier privégegevens binnen, zoals typen of plakken, roep dan zelf `seal()` aan.
-- Een versie uitbrengen: verhoog `version` in `tool.js` en start bij *Actions* de workflow *Release*. De repository moet openbaar zijn.
+- Een versie uitbrengen: verhoog `version` in `tool.js` en start bij *Actions* de workflow *Release*. De repository moet openbaar zijn. [Versienotities](https://github.com/svgbml/release-notes-writer) maakt de toelichting uit de commits. Zet `Nieuws: ...` in de tekst van een commit om zelf te bepalen wat er staat.
 - De controle van de download herkent een kapot bestand. Hij beschermt niet als iemand toegang heeft tot het GitHub-account.
 
 ## Dit pakket testen
