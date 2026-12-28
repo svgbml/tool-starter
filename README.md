@@ -61,6 +61,11 @@ node --test       # tests, ook of beide talen compleet zijn
 node look.js      # opent de tool in een browser en maakt schermafbeeldingen (heeft Playwright nodig)
 ```
 
+## Feedback en voortgang
+
+- Onder *Uitleg* staat vanzelf *Feedback geven op GitHub*. Dat opent een [vooraf ingevuld bericht](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/creating-an-issue#creating-an-issue-from-a-url-query) met de naam en versie van de tool, de browser en de taal. Bestanden, bestandsnamen en resultaten gaan er nooit in. De gebruiker leest het na en verstuurt het zelf.
+- Een oefentool roept `showProgress(element, onderdelen)` aan als hij zijn resultaten tekent. Dan komt er een link naar de [voortgangspagina](https://svgbml.github.io/#voortgang) onder. Zet daarna `"progress": true` bij de tool in `tools.json` van het portaal.
+
 ## Updates in een browsertool
 
 - De tool zoekt hoogstens één keer per dag naar een nieuwe versie en downloadt die. *Bijwerken* vervangt in Chrome en Edge het eigen bestand. Andere browsers slaan het nieuwe bestand op als download.
@@ -70,4 +75,4 @@ node look.js      # opent de tool in een browser en maakt schermafbeeldingen (he
 
 ## Dit pakket testen
 
-`node test-kit.js` maakt een tool, voert een update uit in een echte browser en controleert de blokkade van internet. Playwright is daarvoor nodig. Het venster waarin je het bestand kiest, is in deze test nagemaakt.
+`node test-kit.js` maakt een tool, voert een update uit in een echte browser, opent het feedbackbericht en controleert de blokkade van internet. Playwright is daarvoor nodig. Het venster waarin je het bestand kiest, is in deze test nagemaakt.
