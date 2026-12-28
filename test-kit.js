@@ -78,6 +78,25 @@ const run = (cwd, ...args) => execFileSync(process.execPath, args, { cwd, encodi
   assert.equal(await reach(), false);
   assert.equal(s.asked.length, before);
   assert.ok(await s.page.isDisabled('#updateCheck'));
+  // With a file open, feedback still opens, and holds nothing from that file.
+  await s.page.click('#help');
+  const [issue] = await Promise.all([s.context.waitForEvent('page'), s.page.click('#feedback a')]);
+  await issue.waitForURL(/github\.com/);
+  const asks = new URL(issue.url());
+  assert.equal(asks.origin + asks.pathname, 'https://github.com/svgbml/table-check/issues/new');
+  assert.deepEqual([...asks.searchParams.keys()], ['body']);
+  assert.match(asks.searchParams.get('body'), /---\ntable-check 0\.1\.0\nChrome \d+, \w+\nEnglish\nopened as a file\n$/);
+  assert.doesNotMatch(asks.searchParams.get('body'), /a\.csv|Mijn programma/);
+  await issue.close();
+  // The progress link: hidden without results, and readable by the portal.
+  const code = await s.page.evaluate(() => {
+    showProgress(document.getElementById('limits'), [['x', 'x', 0, 0]]);
+    if (!document.getElementById('progressLink').hidden) return 'not hidden';
+    showProgress(document.getElementById('limits'), [['Één', 'One', 3, 4], ['Leeg', 'Empty', 0, 0]]);
+    return document.querySelector('#progressLink a').href.split('#voortgang=')[1];
+  });
+  assert.deepEqual(JSON.parse(Buffer.from(code, 'base64url').toString()), { v: 1, t: 'table-check', k: 'n', p: [['Één', 'One', 3, 4]] });
+  await s.page.click('#about form button');
   await s.page.click('#clear');
   await s.page.waitForSelector('#start:not([hidden])');
   assert.equal(await reach(), true);
